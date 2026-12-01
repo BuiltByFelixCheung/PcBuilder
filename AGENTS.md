@@ -8,6 +8,17 @@ Guidance for coding agents working in this repository. User instructions in chat
 - Housekeeping only (docs, CI config, repo meta, dependency bumps with no product behavior change): branch from `main` and open PRs against `main` when that is the appropriate target.
 - Do not open feature PRs against `main`.
 
+## Model selection
+
+Pick the model by work shape. Learned from Module 1 A/B runs on this repo (i18n chore scan vs bulk-edit integrity design): Auto paid a routing tax on known mechanical work; Grok caught domain mistakes Composer missed; Composer Fast alone looked done on design with real tradeoffs but got the domain wrong.
+
+| Work shape | Model | Notes |
+| --- | --- | --- |
+| Chores / known-pattern mechanical work (i18n key parity, docs typos, test renames, dead imports) | Composer 2.5 Fast | Auto spent ~5m8s routing a Composer Fast subagent; Composer Fast alone ~1m22s on the same i18n scan. |
+| Ambiguous product/domain design (bulk-edit danger cases, UX tradeoffs, compatibility copy) | Grok 4.7 High Fast | Same prompt vs Composer: Grok corrected Restrict FK semantics, motherboard socket vs brand scoping, GPU `manufacturerId` = chip vendor, and FK→500 false “API down” messaging; Composer over-generalized CPU manufacturer scoping. |
+| Shape of the work unknown | Auto | Accept the routing tax; do not use Auto for chores you already know are mechanical. |
+| Contrast / avoid | — | Do not use Grok for chores (over-builds). Do not use Composer Fast alone for integrity/design with real tradeoffs (looks done, wrong domain). Out of picker scope: no Composer standard, no Grok low/medium/xhigh, no Max Mode — spend control is task size + context. |
+
 ## Project
 
 PcBuilder is a PC parts catalog and compatibility builder.
