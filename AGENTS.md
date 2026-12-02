@@ -107,7 +107,7 @@ Identity migrations use `ApplicationIdentityDbContext` and `Persistence/Identity
 - EF configurations are `internal sealed` `IEntityTypeConfiguration<T>` classes. Call `ConfigureGuidBaseEntity()`. Dimensions in millimetres are `decimal` with precision `(6, 2)`. Foreign keys to manufacturers and other shared master data use `DeleteBehavior.Restrict`.
 - AutoMapper profiles live in `Application/Common/Mappings`. License keys for AutoMapper and MediatR come from configuration.
 
-Copy an existing feature (CPU is the reference) when adding a catalog type: entity, EF configuration, repository, read store, DI registration, commands (create, update, delete, bulk, import), queries, validators, endpoint group, then frontend API module, hook, pages, route, and tests.
+New catalog types: use skill add-catalog-part (CPU is the reference).
 
 ## Frontend conventions
 
