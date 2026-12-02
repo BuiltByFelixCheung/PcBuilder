@@ -4,9 +4,9 @@ Guidance for coding agents working in this repository. User instructions in chat
 
 ## Git workflow
 
-- Feature work: branch from `dev` and open PRs against `dev`.
-- Housekeeping only (docs, CI config, repo meta, dependency bumps with no product behavior change): branch from `main` and open PRs against `main` when that is the appropriate target.
-- Do not open feature PRs against `main`.
+- Feature work: branch from `dev`. Housekeeping only (docs, CI config, repo meta, dependency bumps with no product behavior change): branch from `main`.
+- Push the branch when ready; **GitHub Actions opens the PR**. Do not create PRs with `gh` or the API. Use skill `push-feature-branch`.
+- Do not open feature PRs against `main` (Actions should target `dev` for features).
 
 ## Model selection
 
@@ -107,7 +107,7 @@ Identity migrations use `ApplicationIdentityDbContext` and `Persistence/Identity
 - EF configurations are `internal sealed` `IEntityTypeConfiguration<T>` classes. Call `ConfigureGuidBaseEntity()`. Dimensions in millimetres are `decimal` with precision `(6, 2)`. Foreign keys to manufacturers and other shared master data use `DeleteBehavior.Restrict`.
 - AutoMapper profiles live in `Application/Common/Mappings`. License keys for AutoMapper and MediatR come from configuration.
 
-Copy an existing feature (CPU is the reference) when adding a catalog type: entity, EF configuration, repository, read store, DI registration, commands (create, update, delete, bulk, import), queries, validators, endpoint group, then frontend API module, hook, pages, route, and tests.
+New catalog types: use skill add-catalog-part (CPU is the reference).
 
 ## Frontend conventions
 
@@ -123,11 +123,12 @@ Copy an existing feature (CPU is the reference) when adding a catalog type: enti
 - Backend: xUnit, FluentAssertions, NSubstitute. Add tests in the matching `Backend/test/*UnitTests` project.
 - Frontend: Vitest and Testing Library. Add tests under `Frontend/test`, mirroring the feature (for example `test/pages/CpuListPage.test.tsx`).
 - Run the backend suite, the frontend suite, or both, depending on what changed. Fix failures before finishing. `npm run build` is the typecheck.
+- After UI wiring changes, smoke list/detail/bulk with skill `verify-ui` (Composer 2.5 Fast; computer use when a browser pass is needed).
 
 ## Boundaries
 
 - Do not commit `appsettings.json`, `appsettings.*.json`, `.infisical.json`, or tokens.
 - Do not hand-edit EF designer files or model snapshots.
 - Do not hard-delete catalog or master-data rows from handlers.
-- Do not change compatibility rules in `Application/Build` without tests in `CompatibilityCheckerTests`.
+- Do not change compatibility rules in `Application/Build` without tests in `CompatibilityCheckerTests`. Use skill `compat-change` (Grok 4.7 High Fast).
 - CI (`.github/workflows/build.yml`) builds the solution, runs both test suites with coverage, and sends results to SonarQube. Migrations, `bin`, `obj`, and `wwwroot` are excluded from analysis. Endpoint projects are excluded from coverage.
