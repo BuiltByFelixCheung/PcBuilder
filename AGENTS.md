@@ -2,22 +2,7 @@
 
 Guidance for coding agents working in this repository. User instructions in chat override this file.
 
-## Git workflow
-
-- Feature work: branch from `dev`. Housekeeping only (docs, CI config, repo meta, dependency bumps with no product behavior change): branch from `main`.
-- Push the branch when ready; **GitHub Actions opens the PR**. Do not create PRs with `gh` or the API. Use skill `push-feature-branch`.
-- Do not open feature PRs against `main` (Actions should target `dev` for features).
-
-## Model selection
-
-Pick the model by work shape. Learned from Module 1 A/B runs on this repo (i18n chore scan vs bulk-edit integrity design): Auto paid a routing tax on known mechanical work; Grok caught domain mistakes Composer missed; Composer Fast alone looked done on design with real tradeoffs but got the domain wrong.
-
-| Work shape | Model | Notes |
-| --- | --- | --- |
-| Chores / known-pattern mechanical work (i18n key parity, docs typos, test renames, dead imports) | Composer 2.5 Fast | Auto spent ~5m8s routing a Composer Fast subagent; Composer Fast alone ~1m22s on the same i18n scan. |
-| Ambiguous product/domain design (bulk-edit danger cases, UX tradeoffs, compatibility copy) | Grok 4.7 High Fast | Same prompt vs Composer: Grok corrected Restrict FK semantics, motherboard socket vs brand scoping, GPU `manufacturerId` = chip vendor, and FK→500 false “API down” messaging; Composer over-generalized CPU manufacturer scoping. |
-| Shape of the work unknown | Auto | Accept the routing tax; do not use Auto for chores you already know are mechanical. |
-| Contrast / avoid | — | Do not use Grok for chores (over-builds). Do not use Composer Fast alone for integrity/design with real tradeoffs (looks done, wrong domain). Out of picker scope: no Composer standard, no Grok low/medium/xhigh, no Max Mode — spend control is task size + context. |
+Scoped rules: `.cursor/rules/git-workflow.mdc`, `models.mdc`, `domain.mdc`, `frontend-catalog.mdc`. Review checks: `.cursor/BUGBOT.md` (Bugbot does not load `*.mdc`).
 
 ## Project
 
@@ -94,8 +79,6 @@ Identity migrations use `ApplicationIdentityDbContext` and `Persistence/Identity
 
 ## Architecture rules
 
-- Domain entities use private setters and methods (`Rename`, `UpdateManufacturer`, `Activate`, `Deactivate`). Persistence reaches `internal Set*` methods. Do not add public setters to bypass that.
-- `Delete*Handler` deactivates (`IsActive = false`). It does not remove the row.
 - Commands are records implementing `IRequest<T>` and, when they carry writable fields, the feature's `I*Fields` interface. Validators live beside the feature and include the shared `*FieldsValidator`.
 - `ValidationBehavior` runs FluentValidation before handlers. Do not validate only inside the handler.
 - Handlers take repositories, `IUnitOfWork`, and `IMapper` via primary constructors, call `SaveChangesAsync`, then map to a DTO.
@@ -107,16 +90,15 @@ Identity migrations use `ApplicationIdentityDbContext` and `Persistence/Identity
 - EF configurations are `internal sealed` `IEntityTypeConfiguration<T>` classes. Call `ConfigureGuidBaseEntity()`. Dimensions in millimetres are `decimal` with precision `(6, 2)`. Foreign keys to manufacturers and other shared master data use `DeleteBehavior.Restrict`.
 - AutoMapper profiles live in `Application/Common/Mappings`. License keys for AutoMapper and MediatR come from configuration.
 
-New catalog types: use skill add-catalog-part (CPU is the reference).
+New catalog types: use skill `add-catalog-part` (CPU is the reference).
+
+Entity encapsulation and soft-delete: `domain.mdc`.
 
 ## Frontend conventions
 
-- Match existing style: double quotes, semicolons, `@/` imports.
-- HTTP calls live in `src/api`. TanStack Query hooks live in `src/hooks` and use the query keys exported next to the API functions.
-- List filters are stored in the URL search params (`src/api/catalog/params` and `src/api/paging.ts`).
 - Pages go under `src/pages/catalog`, `src/pages/master-data`, `src/pages/auth`, or `src/pages/build`, and are registered in `src/App.tsx`.
-- Admin catalog writes use the shared bulk-edit, bulk-delete, and Excel-import components. Do not invent a second table or dialog pattern for a new product.
-- UI primitives are the existing shadcn components in `src/components/ui`.
+
+Catalog list, API, and admin-write conventions: `frontend-catalog.mdc`.
 
 ## Testing
 
@@ -127,8 +109,7 @@ New catalog types: use skill add-catalog-part (CPU is the reference).
 
 ## Boundaries
 
-- Do not commit `appsettings.json`, `appsettings.*.json`, `.infisical.json`, or tokens.
-- Do not hand-edit EF designer files or model snapshots.
-- Do not hard-delete catalog or master-data rows from handlers.
 - Do not change compatibility rules in `Application/Build` without tests in `CompatibilityCheckerTests`. Use skill `compat-change` (Grok 4.7 High Fast).
 - CI (`.github/workflows/build.yml`) builds the solution, runs both test suites with coverage, and sends results to SonarQube. Migrations, `bin`, `obj`, and `wwwroot` are excluded from analysis. Endpoint projects are excluded from coverage.
+
+Branching and ship: `git-workflow.mdc`. Model picker: `models.mdc`. Review flags (secrets, hard deletes, public setters, designer files, Restrict FKs, second admin table, PR-create, compatibility tests): `.cursor/BUGBOT.md`.
