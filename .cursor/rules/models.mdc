@@ -1,0 +1,16 @@
+---
+description: Model picker for PcBuilder agent work (Auto / Composer Fast / Grok High Fast)
+alwaysApply: true
+---
+
+# Models
+
+Use only these:
+
+| Work shape | Model |
+| --- | --- |
+| Mechanical edits, chores, known recipe | Composer 2.5 Fast |
+| Ambiguous product/policy/design judgment | Grok 4.7 High Fast |
+| Shape unknown / triage | Auto |
+
+Do not invent other default models for this Project.
