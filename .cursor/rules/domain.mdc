@@ -1,0 +1,11 @@
+---
+description: Domain entity invariants for PcBuilder
+globs:
+  - Backend/src/PcBuilderBackend.Domain/**
+---
+
+# Domain
+
+- Entities use private setters and behavior methods (`Rename`, `UpdateManufacturer`, `Activate`, `Deactivate`). Persistence uses `internal Set*` only.
+- Do not add public setters to bypass encapsulation.
+- Soft-delete: `Delete*Handler` deactivates (`IsActive = false`). Do not remove the row.

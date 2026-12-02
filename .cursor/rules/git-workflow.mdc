@@ -1,0 +1,24 @@
+---
+description: Git branching and ship workflow for PcBuilder (push only; Actions opens PRs)
+alwaysApply: true
+---
+
+# Git workflow
+
+## Branch bases
+
+- Feature / product work: branch from `dev`. Target base is `dev`.
+- Housekeeping only (docs, CI config, repo meta, dependency bumps with no product behavior change): branch from `main`. Target base is `main`.
+- Do not open feature work against `main`.
+
+## Ship (agents)
+
+1. Commit on the feature or housekeeping branch.
+2. Push the branch to `origin` (`git push -u origin <branch>`). Use skill `push-feature-branch`.
+3. Stop. GitHub Actions opens the PR against the correct base (`dev` or `main`).
+
+## Never
+
+- Do not create pull requests yourself (`gh pr create`, GitHub or Origin PR-create APIs, ManagePullRequest `create_pr`, or equivalent).
+- Do not tell other agents or skills to open PRs. Instruct them to push and let Actions open the PR.
+- Do not force-push to `main` or `dev`.

@@ -17,3 +17,4 @@ _inspect_xlsx/
 _xlsx_tmp/
 !sonar-project.properties
 !.cursor/skills/*/*.md
+!.cursor/BUGBOT.md

@@ -1,0 +1,15 @@
+---
+description: Catalog admin UI conventions for PcBuilder
+globs:
+  - Frontend/src/pages/catalog/**
+  - Frontend/src/api/catalog/**
+  - Frontend/src/hooks/**catalog*
+---
+
+# Frontend catalog
+
+- Double quotes, semicolons, `@/` imports.
+- HTTP lives in `src/api`. TanStack Query hooks live in `src/hooks` and use the query keys exported next to the API functions.
+- List filters live in URL search params (`src/api/catalog/params`, `src/api/paging.ts`).
+- Admin writes reuse the shared bulk-edit, bulk-delete, and Excel-import components. Do not invent a second table or dialog pattern for a new product.
+- UI primitives are the existing shadcn components in `src/components/ui`.
